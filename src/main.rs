@@ -1,23 +1,21 @@
-use eco_transport_audit_registry::{Item, select};
+use eco_transport_audit_registry::{AuditRecord, AuditRegistry};
 
 fn main() {
-    let items = [
-        Item {
-            id: "primary".into(),
-            priority: 5,
-            active: true,
-        },
-        Item {
-            id: "secondary".into(),
-            priority: 2,
-            active: true,
-        },
-    ];
-    match select(&items, 1) {
-        Ok(selection) => println!("Passenger transport: {:?}", selection.selected),
+    let mut registry = AuditRegistry::new();
+    let record = AuditRecord {
+        id: "trip-evt-0001".into(),
+        timestamp: 1_735_689_600,
+        actor: "dispatcher-7".into(),
+        action: "vehicle-assigned".into(),
+        subject: "trip-42".into(),
+        payload: "vehicle-12 assigned to route north".into(),
+    };
+    match registry.append(record) {
+        Ok(entry) => println!("record {} hash {}", entry.sequence, entry.hash),
         Err(error) => {
-            eprintln!("selection failed: {error:?}");
+            eprintln!("audit append failed: {error:?}");
             std::process::exit(1);
         }
     }
+    println!("chain valid: {}", registry.verify());
 }

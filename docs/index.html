@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An append-only Rust audit registry for transport events with SHA-256 hash chaining.">
+  <title>ECO Transport Audit Registry</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 860px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; }
+    h1 { line-height: 1.15; } code { padding: .15rem .35rem; background: color-mix(in srgb, CanvasText 10%, Canvas); border-radius: .25rem; }
+    a { color: LinkText; } .card { padding: 1rem 1.25rem; border: 1px solid GrayText; border-radius: .6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ECO Transport Audit Registry</h1>
+    <p>Append transport operations records to a SHA-256 hash chain and verify entry ordering, links, and content integrity.</p>
+    <section class="card">
+      <h2>Integrity model</h2>
+      <ul>
+        <li>Each record receives a monotonic sequence and a predecessor digest.</li>
+        <li>Canonical length-prefixed fields avoid ambiguous record encoding.</li>
+        <li>Entries are exposed through a read-only API.</li>
+        <li>Verification detects changed records and broken chain links.</li>
+      </ul>
+      <p>Hash chaining is not a digital signature or a defense against rewriting the entire storage.</p>
+    </section>
+    <h2>Run locally</h2>
+    <p><code>cargo run</code> appends and verifies a sample event. Use <code>cargo test --all-targets</code> to exercise integrity checks.</p>
+    <p><a href="architecture.md">Architecture</a> · <a href="https://github.com/simoouahbighalinoa/eco-transport-audit-registry">Source repository</a></p>
+  </main>
+</body>
+</html>
