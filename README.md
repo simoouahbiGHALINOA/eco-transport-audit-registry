@@ -1,39 +1,55 @@
-# ECO Transport Audit Registry
+<div align="center">
 
-A small append-only Rust registry for tamper-evident transport operations records. Each entry is SHA-256 hashed with a canonical, length-prefixed encoding and the preceding entry's hash.
+# eco-transport-audit-registry
 
-## Features
+**ECO-SYS | Transport Audit Registry**
 
-- Appends records with monotonically increasing sequence numbers.
-- Links each entry to its predecessor; the first entry references a fixed genesis hash.
-- Rejects blank required fields and duplicate record IDs.
-- Exposes entries read-only and verifies sequence, links, and content hashes.
-- Uses SHA-256 via the RustCrypto `sha2` crate.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry/blob/main/LICENSE)
+[![Technology: Rust](https://img.shields.io/badge/Technology-Rust-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry)
 
-The registry is an in-memory library, not a durable database or signature/identity system. Persist and independently anchor chain heads if records must remain tamper-evident against an operator who can rewrite the entire storage.
+</div>
 
-## Run
+---
+
+## Overview
+
+**eco-transport-audit-registry** is the ECO-SYS project for audit and compliance records. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Rust**.
 
 ```powershell
-cargo run
+cargo test
 ```
 
-## Validate
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-```powershell
-cargo fmt --all -- --check
-cargo clippy --all-targets -- -D warnings
-cargo test --all-targets
-cargo build --all-targets
-```
+## ECO-SYS integration
 
-## Library example
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-Create an `AuditRecord`, append it, then check the chain:
+## License
 
-```rust
-let entry = registry.append(record)?;
-assert!(registry.verify());
-```
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-See [`docs/architecture.md`](docs/architecture.md) and the [project page](https://simoouahbighalinoa.github.io/eco-transport-audit-registry/).
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry) | [README](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-transport-audit-registry/blob/main/LICENSE)
+
+</div>
